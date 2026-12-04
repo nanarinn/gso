@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DIN Rail Cabinet — Interactive Teardown</title>
-<meta name="description" content="Interactive 3D field cabinet with photo-accurate cabling and openable components: Teltonika RUTX11, Weidmüller 5-port switch, SAE FW-5-GATE-3, PRO ECO 240W, MicroMate SPD, CHINT breaker.">
+<title>DIN Rail Cabinet — Components Only</title>
+<meta name="description" content="Interactive 3D field cabinet, components only: Teltonika RUTX11, Weidmüller 5-port switch, SAE FW-5-GATE-3, PRO ECO 240W, MicroMate SPD, CHINT breaker on TS35 rail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 :root{
   --wd-orange:#E8722C;--wd-deep:#B04E18;--sw-orange:#F08A2C;
   --spd-red:#E01B22;--chint-blue:#1273C4;--sae-peri:#5B6FD6;
-  --wago:#F07C1E;--cable-blue:#1B62C9;--earth:#25A83A;--marker:#F2B01E;
+  --wago:#F07C1E;--earth:#25A83A;--marker:#F2B01E;
   --ok:#3FBF6A;--warn:#F2B01E;--danger:#E23B3B;--info:#3E8FD8;
   --bg:#070A0F;--surface:#131A23;--surface2:#19222D;
   --line:#26323F;--line2:#33424F;--ink:#EAF0F6;--ink2:#A9B8C6;--ink3:#6F8090;
@@ -68,7 +68,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
   border:1px solid var(--line2);background:rgba(11,17,24,.76);backdrop-filter:blur(9px);
   font:600 .57rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--wd-orange);font-style:normal}
-.badge.g i{background:var(--earth)}.badge.b i{background:var(--cable-blue)}
+.badge.g i{background:var(--earth)}.badge.b i{background:var(--chint-blue)}
 #hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;pointer-events:none;
   display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:8px 14px;border-radius:99px;
   border:1px solid var(--line);background:rgba(9,14,20,.78);backdrop-filter:blur(10px);
@@ -119,7 +119,6 @@ input[type=range]:focus-visible{outline:2px solid var(--info);outline-offset:3px
 .tg input{width:13px;height:13px;accent-color:var(--wd-orange);cursor:pointer}
 .tg.on{border-color:var(--wd-orange);color:#FFD3B0;background:linear-gradient(150deg,rgba(232,114,44,.2),rgba(232,114,44,.05))}
 .tg.on.blue{border-color:var(--chint-blue);color:#BFDDF5;background:linear-gradient(150deg,rgba(18,115,196,.22),rgba(18,115,196,.05))}
-.tg.on.green{border-color:var(--earth);color:#C6EFCB;background:linear-gradient(150deg,rgba(37,168,58,.2),rgba(37,168,58,.05))}
 select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line2);background:#151E27;color:var(--ink);font:500 .71rem 'Inter',sans-serif;cursor:pointer}
 select:hover{border-color:var(--wd-orange)}
 .act{flex:1 1 auto;padding:9px 11px;border-radius:8px;border:1px solid var(--line2);background:#151E27;color:var(--ink2);
@@ -127,7 +126,6 @@ select:hover{border-color:var(--wd-orange)}
 .act:hover{border-color:var(--wd-orange);color:var(--ink);background:#1E2833;transform:translateY(-1px)}
 .act.gold{border-color:var(--wd-orange);background:linear-gradient(140deg,var(--wd-orange),var(--wd-deep));color:#1A0E06}
 .act.blue{border-color:var(--chint-blue);background:linear-gradient(140deg,rgba(18,115,196,.3),rgba(18,115,196,.1));color:#CFE6F8}
-.act.red{border-color:var(--spd-red);background:linear-gradient(140deg,rgba(224,27,34,.3),rgba(224,27,34,.1));color:#FFD2D4}
 #insp{padding:14px 15px;border-bottom:1px solid var(--line);background:linear-gradient(160deg,rgba(232,114,44,.08),transparent 70%)}
 #insp .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
 #insp .sw{width:30px;height:30px;border-radius:8px;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
@@ -181,7 +179,7 @@ select:hover{border-color:var(--wd-orange)}
   <header id="bar">
     <div class="mark">
       <div class="chip">TS35</div>
-      <div><h1>Field Cabinet — Interactive Teardown</h1><p>Photo-accurate cabling · openable covers · 9 devices</p></div>
+      <div><h1>Field Cabinet — Components Only</h1><p>Cabling + modem removed · 8 devices · openable covers</p></div>
     </div>
     <div class="bar-sp"></div>
     <div class="bar-tools">
@@ -205,24 +203,23 @@ select:hover{border-color:var(--wd-orange)}
       <span><kbd>Drag</kbd>orbit</span><span><kbd>Wheel</kbd>zoom</span>
       <span><kbd>Click</kbd>inspect</span><span><kbd>O</kbd>open/close</span><span><kbd>Space</kbd>power</span>
     </div>
-    <div id="loader"><div class="ld"><h2>Wiring the cabinet</h2><div class="rail"><i id="ldBar"></i></div><p id="ldTxt">initialising renderer…</p></div></div>
+    <div id="loader"><div class="ld"><h2>Assembling the rail</h2><div class="rail"><i id="ldBar"></i></div><p id="ldTxt">initialising renderer…</p></div></div>
     <div id="fallback"><div class="fb">
       <h2>3D unavailable on this device</h2>
       <p>WebGL could not start. Below is the rail elevation with device identities read from the cabinet photographs.</p>
-      <svg viewBox="0 0 960 300" role="img" aria-label="DIN rail elevation">
-        <rect x="16" y="30" width="928" height="200" rx="8" fill="#151E27" stroke="#26323F"/>
-        <rect x="34" y="152" width="892" height="14" rx="3" fill="#8C949C"/>
-        <g font-family="Inter,sans-serif" font-size="10.5" fill="#EAF0F6" text-anchor="middle">
-          <rect x="44" y="72" width="112" height="80" rx="5" fill="#171C22" stroke="#33424F"/><text x="100" y="116">RUTX11</text>
-          <rect x="164" y="48" width="52" height="104" rx="4" fill="#2A2E33"/><rect x="168" y="52" width="20" height="96" fill="#F08A2C"/><text x="196" y="106">SW</text><text x="196" y="120">5p</text>
-          <rect x="224" y="88" width="54" height="64" rx="5" fill="#1B2027" stroke="#33424F"/><text x="251" y="124">MDM</text>
-          <rect x="286" y="66" width="82" height="86" rx="5" fill="#5B6FD6"/><text x="327" y="106">FW-5</text><text x="327" y="122">GATE-3</text>
-          <rect x="376" y="98" width="100" height="54" rx="4" fill="#C9C6BC"/><text x="426" y="122" fill="#101720">screw</text><text x="426" y="138" fill="#F07C1E">lever</text>
-          <rect x="484" y="48" width="92" height="104" rx="5" fill="#2A2E33"/><rect x="484" y="48" width="92" height="70" rx="5" fill="#E8722C"/><text x="530" y="80" fill="#fff">PROeco</text><text x="530" y="98" fill="#fff">240W</text><text x="530" y="138">100-240V</text>
-          <rect x="584" y="78" width="40" height="74" rx="4" fill="#E01B22"/><text x="604" y="118">SPD</text>
-          <rect x="630" y="78" width="40" height="74" rx="4" fill="#E01B22"/><text x="650" y="118">SPD</text>
-          <rect x="678" y="80" width="70" height="72" rx="4" fill="#DDE1E4"/><rect x="692" y="104" width="42" height="12" rx="3" fill="#1273C4"/><text x="713" y="140" fill="#101720">C10A</text>
-          <rect x="756" y="104" width="150" height="48" rx="4" fill="#C9C6BC"/><text x="831" y="132" fill="#101720">PE / N</text>
+      <svg viewBox="0 0 900 300" role="img" aria-label="DIN rail elevation">
+        <rect x="16" y="30" width="868" height="200" rx="8" fill="#151E27" stroke="#26323F"/>
+        <rect x="34" y="152" width="832" height="14" rx="3" fill="#8C949C"/>
+        <g font-family="Inter,sans-serif" font-size="11" fill="#EAF0F6" text-anchor="middle">
+          <rect x="46" y="72" width="118" height="80" rx="5" fill="#171C22" stroke="#33424F"/><text x="105" y="116">RUTX11</text>
+          <rect x="176" y="48" width="56" height="104" rx="4" fill="#2A2E33"/><rect x="180" y="52" width="22" height="96" fill="#F08A2C"/><text x="212" y="106">SW</text><text x="212" y="120">5p</text>
+          <rect x="244" y="66" width="88" height="86" rx="5" fill="#5B6FD6"/><text x="288" y="106">FW-5</text><text x="288" y="122">GATE-3</text>
+          <rect x="344" y="98" width="104" height="54" rx="4" fill="#C9C6BC"/><text x="396" y="122" fill="#101720">screw</text><text x="396" y="138" fill="#F07C1E">lever</text>
+          <rect x="460" y="48" width="94" height="104" rx="5" fill="#2A2E33"/><rect x="460" y="48" width="94" height="70" rx="5" fill="#E8722C"/><text x="507" y="80" fill="#fff">PROeco</text><text x="507" y="98" fill="#fff">240W</text><text x="507" y="138">100-240V</text>
+          <rect x="566" y="78" width="42" height="74" rx="4" fill="#E01B22"/><text x="587" y="118">SPD</text>
+          <rect x="614" y="78" width="42" height="74" rx="4" fill="#E01B22"/><text x="635" y="118">SPD</text>
+          <rect x="664" y="80" width="72" height="72" rx="4" fill="#DDE1E4"/><rect x="678" y="104" width="44" height="12" rx="3" fill="#1273C4"/><text x="700" y="140" fill="#101720">C10A</text>
+          <rect x="744" y="104" width="126" height="48" rx="4" fill="#C9C6BC"/><text x="807" y="132" fill="#101720">PE / N</text>
         </g>
       </svg>
     </div></div>
@@ -232,9 +229,9 @@ select:hover{border-color:var(--wd-orange)}
     <section id="insp">
       <div class="top">
         <div class="sw" id="ispSw" style="background:linear-gradient(140deg,#E8722C,#B04E18)"></div>
-        <div><h2 id="ispName">Assembly overview</h2><div class="tag" id="ispTag">TS35 · 9 devices</div></div>
+        <div><h2 id="ispName">Assembly overview</h2><div class="tag" id="ispTag">TS35 · 8 devices</div></div>
       </div>
-      <p class="desc" id="ispDesc">Click any device to fly in close. Use Open / Explode below to lift its cover and reveal the internals.</p>
+      <p class="desc" id="ispDesc">Click any device to fly in close. Use Open / Close below to lift its cover and reveal the internals.</p>
       <dl id="ispSpecs"></dl>
       <div id="openBox">
         <div class="oh"><strong>Teardown</strong><em id="openPct">0%</em></div>
@@ -251,7 +248,7 @@ select:hover{border-color:var(--wd-orange)}
     <section class="grp"><h3>View</h3>
       <div class="ctl"><div class="lab"><span>Orbit speed</span><b id="vSpin">0.16</b></div><input type="range" id="cSpin" min="0" max="100" value="16"></div>
       <div class="ctl"><div class="lab"><span>Camera height</span><b id="vPitch">20°</b></div><input type="range" id="cPitch" min="-8" max="78" value="20"></div>
-      <div class="ctl"><div class="lab"><span>Distance</span><b id="vDist">8.2</b></div><input type="range" id="cDist" min="14" max="140" value="82"></div>
+      <div class="ctl"><div class="lab"><span>Distance</span><b id="vDist">7.6</b></div><input type="range" id="cDist" min="14" max="140" value="76"></div>
       <div class="row"><label class="tg on" id="wAuto"><input type="checkbox" id="cAuto" checked><span>Auto orbit</span></label>
         <button class="act" type="button" id="bReset">Reset</button><button class="act" type="button" id="bRand">Random</button></div>
     </section>
@@ -259,16 +256,13 @@ select:hover{border-color:var(--wd-orange)}
     <section class="grp"><h3>Assembly</h3>
       <div class="ctl"><div class="lab"><span>Explode rail</span><b id="vExp">0%</b></div><input type="range" id="cExp" min="0" max="100" value="0"></div>
       <div class="ctl"><div class="lab"><span>Open every device</span><b id="vOpenAll">0%</b></div><input type="range" id="cOpenAll" min="0" max="100" value="0"></div>
-      <div class="ctl"><div class="lab"><span>Cable opacity</span><b id="vCab">100%</b></div><input type="range" id="cCab" min="0" max="100" value="100"></div>
       <div class="row" style="margin-bottom:7px">
-        <label class="tg on" id="wLab"><input type="checkbox" id="cLab" checked><span>Markers</span></label>
-        <label class="tg on blue" id="wTie"><input type="checkbox" id="cTie" checked><span>Zip ties</span></label></div>
-      <div class="row" style="margin-bottom:7px">
-        <label class="tg on green" id="wFerr"><input type="checkbox" id="cFerr" checked><span>Ferrules</span></label>
-        <label class="tg on" id="wSpiral"><input type="checkbox" id="cSpiral" checked><span>Spiral wrap</span></label></div>
-      <div class="row"><label class="tg" id="wWire"><input type="checkbox" id="cWire"><span>Wireframe</span></label>
+        <label class="tg on blue" id="wPlate"><input type="checkbox" id="cPlate" checked><span>Plate</span></label>
+        <label class="tg on blue" id="wRail"><input type="checkbox" id="cRail" checked><span>Rail</span></label></div>
+      <div class="row">
+        <label class="tg" id="wWire"><input type="checkbox" id="cWire"><span>Wireframe</span></label>
         <label class="tg" id="wGrid"><input type="checkbox" id="cGrid"><span>Grid</span></label>
-        <label class="tg on blue" id="wPlate"><input type="checkbox" id="cPlate" checked><span>Plate</span></label></div>
+        <label class="tg on" id="wShadow"><input type="checkbox" id="cShadow" checked><span>Shadows</span></label></div>
     </section>
 
     <section class="grp"><h3>Lighting</h3>
@@ -289,14 +283,14 @@ select:hover{border-color:var(--wd-orange)}
 
     <section class="grp"><h3>Colour key</h3>
       <div class="legend">
+        <div><i style="background:#171C22"></i>Teltonika RUTX11<b>LTE</b></div>
         <div><i style="background:#F08A2C"></i>Weidmüller switch<b>5 × FE</b></div>
+        <div><i style="background:#5B6FD6"></i>SAE FW-5-GATE-3<b>RTU</b></div>
+        <div><i style="background:#F07C1E"></i>Lever terminals<b>WAGO</b></div>
         <div><i style="background:#E8722C"></i>Weidmüller PROeco<b>24 V</b></div>
         <div><i style="background:#E01B22"></i>MicroMate SPD<b>110 V</b></div>
         <div><i style="background:#1273C4"></i>CHINT NB1-63DC<b>C10A</b></div>
-        <div><i style="background:#5B6FD6"></i>SAE FW-5-GATE-3<b>RTU</b></div>
-        <div><i style="background:#F07C1E"></i>Lever terminals<b>WAGO</b></div>
         <div><i style="background:#25A83A"></i>Protective earth<b>PE</b></div>
-        <div><i style="background:#F2B01E"></i>Wire markers<b>XJ1</b></div>
       </div>
     </section>
 
@@ -379,7 +373,6 @@ function buildTextures(){
     }
     x.fillStyle='rgba(255,255,255,.05)';for(var i=0;i<800;i++)x.fillRect(Math.random()*w,Math.random()*h,1,1);
   },[2,3]);
-  /* PCB texture for internals */
   TX.pcb=tex(512,512,function(x,w,h){
     x.fillStyle='#0E5C3A';x.fillRect(0,0,w,h);
     x.strokeStyle='rgba(200,230,180,.35)';x.lineWidth=2;
@@ -394,7 +387,7 @@ function buildTextures(){
     for(var c=0;c<14;c++){var cw=20+Math.random()*60,ch=14+Math.random()*40;
       x.fillRect(Math.random()*(w-cw),Math.random()*(h-ch),cw,ch)}
     x.fillStyle='rgba(255,255,255,.5)';x.font=F(14,600);
-    x.fillText('BAÉQ FIELD BOARD REV C',18,h-18);
+    x.fillText('FIELD BOARD REV C',18,h-18);
   });
   TX.swBand=tex(360,1600,function(x,w,h){
     var g=x.createLinearGradient(0,0,w,h);
@@ -499,17 +492,6 @@ function buildTextures(){
     x.fillText('POWER',160,40);x.fillText('USB',160,116);x.fillText('MIC',160,172);x.fillText('RS232',160,252);
     x.fillStyle='#2A323B';rr(x,110,52,100,30,4);x.fill();rr(x,120,126,80,24,3);x.fill();rr(x,100,262,120,36,4);x.fill();
     x.fillStyle='#C6483F';x.beginPath();x.arc(160,192,8,0,7);x.fill();
-  });
-  TX.modem=tex(320,320,function(x,w,h){
-    x.fillStyle='#101418';x.fillRect(0,0,w,h);
-    x.fillStyle='#9AA6B2';x.font=F(16,600);x.textAlign='center';x.fillText('MAIN',76,40);x.fillText('GPS',244,40);
-    x.fillStyle='#C9A227';x.beginPath();x.arc(76,74,17,0,7);x.fill();x.beginPath();x.arc(244,74,17,0,7);x.fill();
-    x.fillStyle='#0A0D10';x.beginPath();x.arc(76,74,8,0,7);x.fill();x.beginPath();x.arc(244,74,8,0,7);x.fill();
-    x.fillStyle='#D8232A';rr(x,118,132,84,42,4);x.fill();
-    x.fillStyle='#fff';for(var i=0;i<4;i++)x.fillRect(126+i*19,140,11,14);
-    x.fillStyle='#EDEFF2';rr(x,64,200,192,52,3);x.fill();
-    x.fillStyle='#2B3138';x.font=F(16,600);x.fillText('127 486 3',160,232);
-    x.fillStyle='#6B7480';x.font=F(13,400);x.fillText('BSP / QIS',160,282);
   });
   TX.psuOrange=tex(768,1024,function(x,w,h){
     x.fillStyle='#E8722C';x.fillRect(0,0,w,h);
@@ -682,26 +664,18 @@ function buildTextures(){
     x.fillText('-XJ1',0,0);x.restore();
   });
 }
-function markerTex(text,bg,fg){
-  return tex(640,140,function(x,w,h){
-    x.fillStyle=bg;x.fillRect(0,0,w,h);
-    x.fillStyle='rgba(0,0,0,.10)';x.fillRect(0,0,w,11);x.fillRect(0,h-11,w,11);
-    x.fillStyle=fg;x.font=F(32,700);x.textAlign='center';x.textBaseline='middle';
-    x.fillText(text,w*.25,h/2);x.fillText(text,w*.75,h/2);
-  });
-}
 
 var canvas=$('gl'),renderer,scene,cam,ok=false,W=1,H=1;
 var ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
-var pickables=[],groups=[],leds=[],pulses=[],cableMats=[],markers=[],structMats=[],rayMats=[],ferrules=[],ties=[],spirals=[];
-var plateGroup,gridHelper,dust,dustMat,dustGeo,selBox,hoverId=-1,selId=-1;
-var keyL,rimL,fillL,hemiL,accA,accB,floorMat,glowMat;
+var pickables=[],groups=[],leds=[],structMats=[],rayMats=[];
+var plateGroup,railGroup,gridHelper,dust,dustMat,dustGeo,selBox,hoverId=-1,selId=-1;
+var keyL,rimL,fillL,hemiL,accA,accB,accC,floorMat,glowMat;
 var postOK=false,rtS,rtA,rtB,qScene,qCam,qMesh,mBright,mBlur,mComp;
 
-var S={spin:reduce?0:.16,pitch:20*Math.PI/180,dist:8.2,yaw:.58,yawT:.58,pitchT:20*Math.PI/180,distT:8.2,
+var S={spin:reduce?0:.16,pitch:20*Math.PI/180,dist:7.6,yaw:.58,yawT:.58,pitchT:20*Math.PI/180,distT:7.6,
   target:new THREE.Vector3(0,.34,0),targetT:new THREE.Vector3(0,.34,0),
-  auto:!reduce,explode:0,explodeT:0,openAll:0,openAllT:0,cable:1,labels:true,tiesOn:true,ferr:true,spiralOn:true,
-  wire:false,grid:false,plate:true,
+  auto:!reduce,explode:0,explodeT:0,openAll:0,openAllT:0,
+  plate:true,railOn:true,wire:false,grid:false,shadows:true,
   mood:'booth',key:1.15,rim:.95,rays:.42,bloom:.50,dust:.55,grain:.30,quality:'high',power:true,tour:false,tourI:0,tourT:0};
 
 var MOODS={
@@ -733,16 +707,13 @@ function plane(w,h,m){return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)}
 function label(w,h,t,r){var m=new THREE.MeshStandardMaterial({map:t,roughness:r===undefined?.52:r,metalness:.04});structMats.push(m);return plane(w,h,m)}
 function emis(c,i){return new THREE.MeshStandardMaterial({color:srgb(c),emissive:srgb(c),emissiveIntensity:i||1.4,roughness:.3,metalness:0})}
 
-/* ── openable part registry ── */
 function part(dev,node,name,offset,rot){
   node.userData.home=node.position.clone();
   node.userData.homeRot=node.rotation.clone();
-  var p={node:node,name:name,off:new THREE.Vector3(offset[0],offset[1],offset[2]),
-    rot:rot?new THREE.Vector3(rot[0],rot[1],rot[2]):null};
-  dev.parts.push(p);
+  dev.parts.push({node:node,name:name,off:new THREE.Vector3(offset[0],offset[1],offset[2]),
+    rot:rot?new THREE.Vector3(rot[0],rot[1],rot[2]):null});
   return node;
 }
-
 function screw(r){
   var g=new THREE.Group();
   var m=mat('screwM',{color:srgb('#9BA3AB'),roughness:.3,metalness:.9});
@@ -784,22 +755,13 @@ function lever(w,h,d){
   hinge.rotation.z=Math.PI/2;hinge.position.set(0,-h*.4,-d*.34);g.add(hinge);
   return g;
 }
-function ferrule(len,col){
-  var g=new THREE.Group();
-  var plastic=mat('fer'+col,{color:srgb(col),roughness:.45,metalness:.02});
-  var skirt=cyl(.030,.024,len*.55,12,plastic);skirt.rotation.x=Math.PI/2;g.add(skirt);
-  var tube=cyl(.017,.017,len*.6,12,mat('ferCu',{color:srgb('#C98A4B'),roughness:.3,metalness:.9}));
-  tube.rotation.x=Math.PI/2;tube.position.z=len*.5;g.add(tube);
-  ferrules.push(g);return g;
-}
-function rj45(w,h,withPlug,plugCol,ledMode){
+function rj45(w,h,ledMode){
   var g=new THREE.Group();
   var bez=mat('rjBez',{color:srgb('#C4CAD1'),roughness:.32,metalness:.82});
   var frame=box(w,h,.035,bez);g.add(frame);
-  var cav=box(w*.82,h*.78,.05,mat('rjCav',{color:srgb('#0A0D11'),roughness:.92}));
-  cav.position.z=-.02;g.add(cav);
-  var notch=box(w*.30,h*.20,.04,mat('rjCav',{color:srgb('#0A0D11'),roughness:.92}));
-  notch.position.set(0,-h*.42,-.015);g.add(notch);
+  var cavM=mat('rjCav',{color:srgb('#0A0D11'),roughness:.92});
+  var cav=box(w*.82,h*.78,.05,cavM);cav.position.z=-.02;g.add(cav);
+  var notch=box(w*.30,h*.20,.04,cavM);notch.position.set(0,-h*.42,-.015);g.add(notch);
   var gold=mat('rjGold',{color:srgb('#D4AF37'),roughness:.22,metalness:.98});
   for(var i=0;i<8;i++){
     var f=box(w*.055,h*.30,.008,gold);
@@ -809,22 +771,10 @@ function rj45(w,h,withPlug,plugCol,ledMode){
   var l1=box(w*.13,h*.11,.014,lg);l1.position.set(-w*.36,h*.40,.012);g.add(l1);
   var l2=box(w*.13,h*.11,.014,ly);l2.position.set(w*.36,h*.40,.012);g.add(l2);
   leds.push({m:lg,base:1.5,mode:'on',ph:Math.random()*6});
-  leds.push({m:ly,base:1.4,mode:ledMode||'data',ph:Math.random()*6});
-  if(withPlug){
-    var pm=mat('plug'+plugCol,{color:srgb(plugCol),roughness:.4});
-    var pl=box(w*.80,h*.74,.16,pm);pl.position.z=.09;pl.castShadow=true;g.add(pl);
-    var boot=box(w*.62,h*.60,.11,pm);boot.position.z=.20;g.add(boot);
-    var ribM=mat('plugRib'+plugCol,{color:srgb(plugCol),roughness:.55});
-    for(var r=0;r<4;r++){var rb=box(w*.64,h*.055,.018,ribM);rb.position.set(0,h*.20-r*h*.13,.21);g.add(rb)}
-    var latch=box(w*.26,h*.30,.09,mat('latchB',{color:srgb('#14181D'),roughness:.6}));
-    latch.position.set(0,-h*.46,.13);latch.rotation.x=.22;g.add(latch);
-    var tab=box(w*.16,h*.16,.05,mat('latchB',{color:srgb('#14181D'),roughness:.6}));
-    tab.position.set(0,-h*.60,.16);g.add(tab);
-  }
+  leds.push({m:ly,base:1.4,mode:ledMode||'idle',ph:Math.random()*6});
   return g;
 }
-/* internal PCB block revealed when opened */
-function internals(w,h,d){
+function internals(w,h){
   var g=new THREE.Group();
   var board=box(w,h,.02,new THREE.MeshStandardMaterial({map:TX.pcb,roughness:.6,metalness:.15}));
   structMats.push(board.material);g.add(board);
@@ -849,27 +799,27 @@ function internals(w,h,d){
 
 function buildPlate(){
   var g=new THREE.Group();
-  var p=box(7.9,3.6,.07,mat('plate',{map:TX.plate,bumpMap:TX.plate,bumpScale:.008,roughness:.62,metalness:.12,color:0xffffff}));
+  var p=box(7.3,3.6,.07,mat('plate',{map:TX.plate,bumpMap:TX.plate,bumpScale:.008,roughness:.62,metalness:.12,color:0xffffff}));
   p.position.set(0,.36,-.44);p.receiveShadow=true;p.castShadow=true;g.add(p);
   var e=mat('plateEdge',{color:srgb('#D4D6D1'),roughness:.5,metalness:.25});
-  var t=box(7.9,.09,.20,e);t.position.set(0,2.18,-.38);g.add(t);
-  var b=box(7.9,.09,.20,e);b.position.set(0,-1.46,-.38);g.add(b);
-  var duct=box(7.5,.34,.30,mat('duct',{color:srgb('#E7E9E6'),roughness:.55}));
+  var t=box(7.3,.09,.20,e);t.position.set(0,2.18,-.38);g.add(t);
+  var b=box(7.3,.09,.20,e);b.position.set(0,-1.46,-.38);g.add(b);
+  var duct=box(6.9,.34,.30,mat('duct',{color:srgb('#E7E9E6'),roughness:.55}));
   duct.position.set(0,-1.20,-.15);duct.castShadow=true;g.add(duct);
   var sm=mat('ductSlot',{color:srgb('#1B2027'),roughness:.9});
-  for(var i=0;i<47;i++){var s=box(.055,.24,.03,sm);s.position.set(-3.65+i*.158,-1.20,.01);g.add(s)}
+  for(var i=0;i<43;i++){var s=box(.055,.24,.03,sm);s.position.set(-3.35+i*.158,-1.20,.01);g.add(s)}
   return g;
 }
 function buildRail(){
   var g=new THREE.Group();
   var m=mat('rail',{color:srgb('#9BA3AA'),roughness:.32,metalness:.88});
-  var web=box(7.5,.22,.022,m);web.position.set(0,0,-.21);g.add(web);
-  var tf=box(7.5,.075,.085,m);tf.position.set(0,.1375,-.173);g.add(tf);
-  var bf=box(7.5,.075,.085,m);bf.position.set(0,-.1375,-.173);g.add(bf);
-  var tl=box(7.5,.022,.03,m);tl.position.set(0,.172,-.138);g.add(tl);
-  var bl=box(7.5,.022,.03,m);bl.position.set(0,-.172,-.138);g.add(bl);
+  var web=box(6.9,.22,.022,m);web.position.set(0,0,-.21);g.add(web);
+  var tf=box(6.9,.075,.085,m);tf.position.set(0,.1375,-.173);g.add(tf);
+  var bf=box(6.9,.075,.085,m);bf.position.set(0,-.1375,-.173);g.add(bf);
+  var tl=box(6.9,.022,.03,m);tl.position.set(0,.172,-.138);g.add(tl);
+  var bl=box(6.9,.022,.03,m);bl.position.set(0,-.172,-.138);g.add(bl);
   var sm=mat('railSlot',{color:srgb('#5C646C'),roughness:.6,metalness:.6});
-  for(var i=0;i<30;i++){var s=box(.10,.055,.024,sm);s.position.set(-3.6+i*.248,0,-.198);g.add(s)}
+  for(var i=0;i<28;i++){var s=box(.10,.055,.024,sm);s.position.set(-3.35+i*.248,0,-.198);g.add(s)}
   return g;
 }
 
@@ -877,15 +827,14 @@ function buildRouter(dev){
   var g=new THREE.Group();
   var shell=mat('rut',{color:srgb('#171C22'),roughness:.44,metalness:.42});
   var b=box(1.16,1.10,.54,shell);b.position.set(0,.57,.14);b.castShadow=true;b.receiveShadow=true;g.add(b);
-  var inner=internals(1.00,.92,.40);inner.position.set(0,.57,.16);g.add(inner);dev.inner=inner;
-  /* front cover assembly = removable */
+  var inner=internals(1.00,.92);inner.position.set(0,.57,.16);g.add(inner);dev.inner=inner;
   var cover=new THREE.Group();cover.position.set(0,.57,.415);g.add(cover);
   var faceplate=box(1.14,1.08,.03,mat('rutCover',{color:srgb('#1B2027'),roughness:.42,metalness:.45}));
   cover.add(faceplate);
   var l=label(.98,.44,TX.rut);l.position.set(0,.35,.018);cover.add(l);
   var panel=label(1.06,.53,TX.rutPanel);panel.position.set(0,-.15,.018);cover.add(panel);
   for(var p=0;p<5;p++){
-    var jack=rj45(.165,.135,p<2,p===0?'#1B62C9':'#E4E7EA',p<2?'data':'idle');
+    var jack=rj45(.165,.135,p<2?'data':'idle');
     jack.position.set(-.42+p*.21,-.23,.022);cover.add(jack);
   }
   [[-.53,.45],[.53,.45],[-.53,-.41],[.53,-.41]].forEach(function(q){
@@ -902,7 +851,6 @@ function buildRouter(dev){
     leds.push({m:led.material,base:1.5,mode:i===2?'data':'on',ph:Math.random()*6});
   });
   part(dev,cover,'Front port cover',[0,0,.85],[-.35,0,0]);
-  /* finned top lid */
   var lid=new THREE.Group();lid.position.set(0,1.30,.14);g.add(lid);
   var fm=mat('rutFin',{color:srgb('#101419'),roughness:.38,metalness:.58});
   var fins=new THREE.InstancedMesh(geo('fin',function(){return new THREE.BoxGeometry(.042,.22,.50)}),fm,20);
@@ -931,18 +879,17 @@ function buildSwitch(dev){
   var g=new THREE.Group();
   var shell=mat('swShell',{color:srgb('#23272C'),roughness:.42,metalness:.62});
   var b=box(.50,1.66,.60,shell);b.position.set(0,.83,.16);b.castShadow=true;b.receiveShadow=true;g.add(b);
-  var inner=internals(.42,1.44,.44);inner.position.set(0,.83,.18);g.add(inner);dev.inner=inner;
+  var inner=internals(.42,1.44);inner.position.set(0,.83,.18);g.add(inner);dev.inner=inner;
   var finM=mat('swFin',{color:srgb('#1A1E23'),roughness:.38,metalness:.68});
   var fins=new THREE.InstancedMesh(geo('swfin',function(){return new THREE.BoxGeometry(.05,1.50,.026)}),finM,14);
   fins.castShadow=true;var d=new THREE.Object3D();
   for(var i=0;i<14;i++){d.position.set(-.27,.83,-.12+i*.042);d.updateMatrix();fins.setMatrixAt(i,d.matrix)}
   g.add(fins);
-  /* front bezel removable */
   var front=new THREE.Group();front.position.set(0,.83,.462);g.add(front);
   var band=label(.21,1.56,TX.swBand,.46);band.position.set(-.125,0,.004);front.add(band);
   var vt=label(.075,1.30,TX.swSideText,.5);vt.position.set(.205,0,.004);front.add(vt);
   for(var p=0;p<5;p++){
-    var jack=rj45(.175,.155,p===0,p===0?'#1B62C9':'#E4E7EA',p<2?'data':'idle');
+    var jack=rj45(.175,.155,p<2?'data':'idle');
     jack.position.set(.075,.53-p*.248,.006);front.add(jack);
   }
   [-.175,-.075].forEach(function(px,i){
@@ -971,41 +918,13 @@ function buildSwitch(dev){
   return g;
 }
 
-function buildModem(dev){
-  var g=new THREE.Group();
-  var b=box(.58,.96,.44,mat('mdm',{color:srgb('#12161B'),roughness:.55,metalness:.3}));
-  b.position.set(0,.52,.10);b.castShadow=true;g.add(b);
-  var inner=internals(.48,.82,.34);inner.position.set(0,.52,.12);g.add(inner);dev.inner=inner;
-  var front=new THREE.Group();front.position.set(0,.68,.322);g.add(front);
-  var fp=box(.56,.92,.025,mat('mdmCover',{color:srgb('#171C22'),roughness:.5,metalness:.35}));
-  fp.position.set(0,-.16,-.012);front.add(fp);
-  var f=label(.48,.48,TX.modem);front.add(f);
-  var db=box(.24,.12,.04,mat('dip',{color:srgb('#D8232A'),roughness:.5}));db.position.set(0,-.16,.012);front.add(db);
-  var wh=mat('dipSw',{color:srgb('#F3F6F9'),roughness:.4});
-  for(var i=0;i<4;i++){var s=box(.03,.045,.02,wh);s.position.set(-.082+i*.055,-.135,.03);front.add(s)}
-  var led=box(.04,.02,.02,emis('#3FBF6A',1.5));led.position.set(-.19,-.36,.012);front.add(led);
-  leds.push({m:led.material,base:1.5,mode:'blink',ph:1.2});
-  part(dev,front,'Modem faceplate',[0,0,.72],[-.32,0,0]);
-  var gold=mat('sma',{color:srgb('#C9A227'),roughness:.24,metalness:.95});
-  [-.14,.14].forEach(function(sx,i){
-    var sg=new THREE.Group();sg.position.set(sx,.88,.35);g.add(sg);
-    var n=cyl(.048,.048,.07,6,gold);n.rotation.x=Math.PI/2;sg.add(n);
-    var pin=cyl(.012,.012,.05,8,gold);pin.rotation.x=Math.PI/2;pin.position.z=.04;sg.add(pin);
-    var wash=cyl(.058,.058,.012,14,mat('smaW',{color:srgb('#8E7420'),roughness:.4,metalness:.9}));
-    wash.rotation.x=Math.PI/2;wash.position.z=-.025;sg.add(wash);
-    part(dev,sg,'SMA '+(i?'GPS':'MAIN'),[sx*1.6,.30,.30],[0,0,0]);
-  });
-  return g;
-}
-
 function buildSAE(dev){
   var g=new THREE.Group();
   var shell=mat('saeShell',{color:srgb('#E9EBEE'),roughness:.52,metalness:.06});
   var b=box(.76,1.42,.70,shell);b.position.set(0,.72,.16);b.castShadow=true;b.receiveShadow=true;g.add(b);
-  var inner=internals(.62,1.24,.52);inner.position.set(0,.72,.20);g.add(inner);dev.inner=inner;
+  var inner=internals(.62,1.24);inner.position.set(0,.72,.20);g.add(inner);dev.inner=inner;
   var capT=box(.78,.10,.72,shell);capT.position.set(0,1.46,.16);g.add(capT);
   var capB=box(.78,.10,.72,shell);capB.position.set(0,-.02,.16);g.add(capB);
-  /* faceplate module */
   var faceG=new THREE.Group();faceG.position.set(0,.72,.512);g.add(faceG);
   var f=label(.66,1.30,TX.saeFace);faceG.add(f);
   var lm=[['#3FBF6A',-.055,.27],['#3FBF6A',-.055,.08]];
@@ -1026,7 +945,6 @@ function buildSAE(dev){
   var usbInner=box(.062,.030,.02,mat('saeUsbI',{color:srgb('#0D1116'),roughness:.9}));
   usbInner.position.set(.235,-.56,.022);faceG.add(usbInner);
   part(dev,faceG,'LED faceplate',[0,0,.62],[-.22,0,0]);
-  /* clear hinged cover swings open */
   var coverPivot=new THREE.Group();coverPivot.position.set(-.35,.72,.535);g.add(coverPivot);
   var coverM=new THREE.MeshPhysicalMaterial({color:srgb('#FFFFFF'),roughness:.06,metalness:0,transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.03,side:THREE.DoubleSide});
   structMats.push(coverM);
@@ -1035,7 +953,7 @@ function buildSAE(dev){
   [.68,-.68].forEach(function(y){var c=box(.30,.05,.06,clipM);c.position.set(.35,y,.012);coverPivot.add(c)});
   part(dev,coverPivot,'Clear hinged cover',[0,0,0],[0,-1.5,0]);
   var sd=label(.66,.45,TX.saeSide);sd.rotation.y=Math.PI/2;sd.position.set(.385,.86,.16);g.add(sd);
-  var jack=rj45(.17,.15,true,'#1B62C9','data');jack.position.set(-.20,.14,.50);g.add(jack);
+  var jack=rj45(.17,.15,'data');jack.position.set(-.20,.14,.50);g.add(jack);
   var tg=mat('termG',{color:srgb('#C9C6BC'),roughness:.72}),tr=mat('termR',{color:srgb('#C42B24'),roughness:.6});
   var termRow=new THREE.Group();termRow.position.set(0,-.06,.36);g.add(termRow);
   for(var t=0;t<3;t++){
@@ -1086,8 +1004,7 @@ function buildPSU(dev){
   var g=new THREE.Group();
   var shellM=mat('psuShell',{map:TX.vent,bumpMap:TX.vent,bumpScale:.010,color:0xffffff,roughness:.4,metalness:.75});
   var b=box(.72,1.52,1.04,shellM);b.position.set(0,.76,.30);b.castShadow=true;b.receiveShadow=true;g.add(b);
-  var inner=internals(.60,1.34,.86);inner.position.set(0,.76,.34);g.add(inner);dev.inner=inner;
-  /* front label panel lifts off */
+  var inner=internals(.60,1.34);inner.position.set(0,.76,.34);g.add(inner);dev.inner=inner;
   var front=new THREE.Group();front.position.set(0,.76,.825);g.add(front);
   var frontBack=box(.70,1.50,.02,mat('psuFrontBase',{color:srgb('#2A2E33'),roughness:.6}));front.add(frontBack);
   var orange=label(.66,1.00,TX.psuOrange,.48);orange.position.set(0,.24,.013);front.add(orange);
@@ -1151,7 +1068,6 @@ function buildSPD(dev){
     var x=-.20+i*.40;
     var bs=box(.36,.34,.64,baseM);bs.position.set(x,.17,.20);bs.castShadow=true;g.add(bs);
     var bt=box(.36,.10,.64,baseTop);bt.position.set(x,.98,.20);g.add(bt);
-    /* pluggable module */
     var mod=new THREE.Group();mod.position.set(x,.62,.23);g.add(mod);
     var mb=box(.33,.66,.58,modM);mb.castShadow=true;mod.add(mb);
     var lab=label(.30,.62,TX.spd,.48);lab.position.set(0,0,.292);mod.add(lab);
@@ -1178,14 +1094,13 @@ function buildBreaker(dev){
   var g=new THREE.Group();
   var bodyM=mat('cbBody',{color:srgb('#DFE3E6'),roughness:.56,metalness:.04});
   var b=box(.54,.94,.64,bodyM);b.position.set(0,.52,.20);b.castShadow=true;b.receiveShadow=true;g.add(b);
-  var inner=internals(.44,.80,.48);inner.position.set(0,.52,.22);g.add(inner);dev.inner=inner;
+  var inner=internals(.44,.80);inner.position.set(0,.52,.22);g.add(inner);dev.inner=inner;
   var front=new THREE.Group();front.position.set(0,.52,.522);g.add(front);
   var fp=box(.52,.92,.02,mat('cbFront',{color:srgb('#E4E8EB'),roughness:.55}));fp.position.z=-.012;front.add(fp);
   var l=label(.48,.84,TX.chint,.5);front.add(l);
   var rw=mat('cbWin',{color:srgb('#8E1418'),roughness:.4});
   [-.055,.145].forEach(function(x){var w=box(.055,.036,.012,rw);w.position.set(x,.025,.006);front.add(w)});
   part(dev,front,'Rating faceplate',[0,0,.78],[-.28,0,0]);
-  /* toggle swings down when opened */
   var leverM=mat('cbLever',{color:srgb('#1273C4'),roughness:.36});
   var toggle=new THREE.Group();toggle.position.set(0,.36,.57);g.add(toggle);
   var bar=box(.42,.10,.11,leverM);bar.rotation.x=-.26;bar.castShadow=true;toggle.add(bar);
@@ -1229,218 +1144,58 @@ function buildEarth(dev){
   return g;
 }
 
+/* ── 8 devices, modem removed, gaps closed ── */
 var DEV=[
- {id:'router',x:-3.15,sw:'linear-gradient(140deg,#2A323B,#0E1216)',name:'Teltonika RUTX11',tag:'X100 · MDM',parts:[],open:0,openT:0,
+ {id:'router',x:-2.80,sw:'linear-gradient(140deg,#2A323B,#0E1216)',name:'Teltonika RUTX11',tag:'X100 · MDM',parts:[],open:0,openT:0,
   desc:'Industrial LTE-Advanced router. Lift the front port cover to expose the main board, or remove the finned heatsink lid and both SMA antennas.',
-  specs:[['Model','RUTX11'],['Radio','LTE-A Cat 6'],['SIM','Dual + eSIM'],['Ports','4 × LAN + WAN'],['Supply','9–50 V DC'],['Default IP','192.168.1.1'],['Antennas','MAIN / DIV / GPS'],['Marker','ESM/MDM: 1']],build:buildRouter},
- {id:'switch',x:-2.28,sw:'linear-gradient(140deg,#F5A04A,#C25E12)',name:'Weidmüller Fast Ethernet Switch',tag:'2682130000',parts:[],open:0,openT:0,
+  specs:[['Model','RUTX11'],['Radio','LTE-A Cat 6'],['SIM','Dual + eSIM'],['Ports','4 × LAN + WAN'],['Supply','9–50 V DC'],['Default IP','192.168.1.1'],['Antennas','MAIN / DIV / GPS']],build:buildRouter},
+ {id:'switch',x:-1.86,sw:'linear-gradient(140deg,#F5A04A,#C25E12)',name:'Weidmüller Fast Ethernet Switch',tag:'2682130000',parts:[],open:0,openT:0,
   desc:'Unmanaged 5-port 10/100 switch beside the router. The orange port bezel lifts away and the top power plug pulls straight out.',
   specs:[['Order no.','2682130000'],['Type','IE-SW-VL05T-5TX'],['Ports','5 × 10/100 RJ45'],['Mode','Store & forward'],['MDI','Auto MDI/MDI-X'],['Supply','24 V DC · 0.2 A'],['Redundancy','PWR1 / PWR2'],['Temp','0 … 60 °C']],build:buildSwitch},
- {id:'modem',x:-1.66,sw:'linear-gradient(140deg,#20262D,#0A0D11)',name:'Serial / radio modem',tag:'F16ESM · BSP',parts:[],open:0,openT:0,
-  desc:'Companion module with two SMA bulkheads and a four-way red DIP address block. Faceplate and both SMA connectors are removable.',
-  specs:[['Ports','SMA MAIN · GPS'],['Address','4-way DIP'],['Label','127 486 3'],['Interface','BSP / QIS'],['Supply','12–24 V DC'],['Mount','TS35 clip']],build:buildModem},
- {id:'sae',x:-.92,sw:'linear-gradient(140deg,#6E80E4,#2E3E9E)',name:'SAE FW-5-GATE-3',tag:'seriesX · RTU',parts:[],open:0,openT:0,
+ {id:'sae',x:-1.06,sw:'linear-gradient(140deg,#6E80E4,#2E3E9E)',name:'SAE FW-5-GATE-3',tag:'seriesX · RTU',parts:[],open:0,openT:0,
   desc:'Telecontrol gateway. The clear cover swings open on its left hinge, then the LED faceplate and X101–X103 terminal block come away.',
   specs:[['Model','FW-5-GATE-3'],['LAN','2 × 10/100Base-Tx'],['COM','2 × RS-485/422'],['Serial','1 × RS-232/V.24'],['Uext','24 V DC −25/+30%'],['Power','5 W max · 2.2 W'],['Temp','−20 … +70 °C'],['MAC1','70:B3:D5:30:2A:90']],build:buildSAE},
- {id:'terms',x:.05,sw:'linear-gradient(140deg,#F09A4E,#C25E12)',name:'Terminal bank −XJ1',tag:'screw + lever',parts:[],open:0,openT:0,
+ {id:'terms',x:-.10,sw:'linear-gradient(140deg,#F09A4E,#C25E12)',name:'Terminal bank −XJ1',tag:'screw + lever',parts:[],open:0,openT:0,
   desc:'Thirteen ways across three rows. Each row separates independently so you can see the screw clamps above and below the orange lever feed-throughs.',
-  specs:[['Marker','−XJ1'],['Ways','13 × 3 rows'],['Upper','Screw clamp'],['Middle','Lever feed-through'],['Lower','Screw clamp'],['Conductor','1.5–2.5 mm²'],['Circuits','XJ1/MDM · BA1/XJ1']],build:buildTerminals},
- {id:'psu',x:1.02,sw:'linear-gradient(140deg,#F0863C,#B04E18)',name:'Weidmüller PRO ECO 240W',tag:'3025580000',parts:[],open:0,openT:0,
+  specs:[['Marker','−XJ1'],['Ways','13 × 3 rows'],['Upper','Screw clamp'],['Middle','Lever feed-through'],['Lower','Screw clamp'],['Conductor','1.5–2.5 mm²']],build:buildTerminals},
+ {id:'psu',x:.90,sw:'linear-gradient(140deg,#F0863C,#B04E18)',name:'Weidmüller PRO ECO 240W',tag:'3025580000',parts:[],open:0,openT:0,
   desc:'PROeco supply. Remove the front label panel, ventilated top lid, output/input terminal blocks and the 13/14 relay connector to reach the switching board.',
   specs:[['Order no.','3025580000'],['Series','PRO ECO 240W 24V 10A II'],['Input','100–240 V AC · 4 A max'],['Output','24 V DC · 10 A'],['Adjust','22–28 V'],['Contacts','13 / 14 relay'],['Derating','2.5 %/K above 55 °C'],['Standard','EN/IEC 62368-1']],build:buildPSU},
- {id:'spd',x:1.92,sw:'linear-gradient(140deg,#F03A40,#A5121A)',name:'MicroMate SP110-20KA/2 ×2',tag:'Type 2 · DC',parts:[],open:0,openT:0,
+ {id:'spd',x:1.80,sw:'linear-gradient(140deg,#F03A40,#A5121A)',name:'MicroMate SP110-20KA/2 ×2',tag:'Type 2 · DC',parts:[],open:0,openT:0,
   desc:'Two pluggable surge arresters. Pull either red module straight up out of its base — the brass pins show underneath, exactly as in service.',
   specs:[['Brand','MicroMate®'],['Model','SP110-20KA/2'],['Un','110 V DC'],['In','10 kA'],['Imax','20 kA'],['Up','≤ 500 V'],['Class','Type 2 · SPD'],['Modules','2 pluggable']],build:buildSPD},
- {id:'cb',x:2.58,sw:'linear-gradient(140deg,#3E9BE0,#0E5A9C)',name:'CHINT NB1-63DC C10A',tag:'2P · 6 kA',parts:[],open:0,openT:0,
+ {id:'cb',x:2.46,sw:'linear-gradient(140deg,#3E9BE0,#0E5A9C)',name:'CHINT NB1-63DC C10A',tag:'2P · 6 kA',parts:[],open:0,openT:0,
   desc:'Two-pole DC breaker. The blue toggle swings to OFF, the rating faceplate lifts off and both terminal rows separate.',
   specs:[['Model','NB1-63DC'],['Curve','C · 10 A'],['Poles','2P'],['Ue','500 V DC'],['Icu = Ics','6 kA'],['Uimp','4 kV'],['Category','A'],['Standard','IEC/EN 60947-2']],build:buildBreaker},
- {id:'pe',x:3.28,sw:'linear-gradient(140deg,#3FBF6A,#1C6B2A)',name:'PE bar & neutral ways',tag:'L:SA1 / BA1',parts:[],open:0,openT:0,
+ {id:'pe',x:3.16,sw:'linear-gradient(140deg,#3FBF6A,#1C6B2A)',name:'PE bar & neutral ways',tag:'L:SA1 / BA1',parts:[],open:0,openT:0,
   desc:'Brass earth bar on green insulators. Lift the bar clear of its insulators or drop the neutral row away.',
-  specs:[['Bar','Brass · 6 ways'],['Conductor','2.5 mm² green'],['Markers','L:SA1/BA1'],['Bond','Plate + rail'],['Function','PE / N'],['Torque','2.5 N·m']],build:buildEarth}
+  specs:[['Bar','Brass · 6 ways'],['Conductor','2.5 mm² green'],['Bond','Plate + rail'],['Function','PE / N'],['Torque','2.5 N·m']],build:buildEarth}
 ];
-
-/* ── cables: photo-matched routing ── */
-function cable(pts,r,color,rough){
-  var curve=new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])}));
-  var g=new THREE.TubeGeometry(curve,Math.max(40,pts.length*13),r,10,false);
-  var m=new THREE.MeshStandardMaterial({color:srgb(color),roughness:rough||.45,metalness:.04,transparent:true,opacity:1});
-  cableMats.push(m);var mesh=new THREE.Mesh(g,m);mesh.castShadow=true;
-  return {mesh:mesh,curve:curve};
-}
-function marker(text,pos,rot,bg,fg){
-  var m=new THREE.MeshStandardMaterial({map:markerTex(text,bg||'#F2B01E',fg||'#1A1206'),roughness:.5,transparent:true,opacity:1});
-  cableMats.push(m);
-  var mesh=new THREE.Mesh(geo('mk',function(){return new THREE.CylinderGeometry(.046,.046,.20,16,1,false)}),m);
-  mesh.position.set(pos[0],pos[1],pos[2]);mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.castShadow=true;
-  markers.push(mesh);return mesh;
-}
-/* black zip tie cinched around a bundle */
-function zipTie(pos,rot,scale){
-  var g=new THREE.Group();
-  var m=mat('tie',{color:srgb('#101418'),roughness:.55,metalness:.05});
-  var band=new THREE.Mesh(geo('tieB',function(){return new THREE.TorusGeometry(.10,.016,6,22)}),m);
-  band.scale.set(1,1,.55);g.add(band);
-  var head=box(.05,.045,.035,m);head.position.set(.10,0,0);g.add(head);
-  var tail=box(.09,.012,.014,m);tail.position.set(.16,.01,0);tail.rotation.z=.2;g.add(tail);
-  g.position.set(pos[0],pos[1],pos[2]);g.rotation.set(rot[0],rot[1],rot[2]);
-  g.scale.setScalar(scale||1);
-  ties.push(g);return g;
-}
-/* white spiral wrap over a bundle segment */
-function spiralWrap(curve,t0,t1,radius){
-  var g=new THREE.Group();
-  var m=mat('spiral',{color:srgb('#E8EBEE'),roughness:.42,metalness:.03,transparent:true,opacity:1});
-  cableMats.push(m);
-  var pts=[],turns=Math.round((t1-t0)*46);
-  for(var i=0;i<=turns*8;i++){
-    var u=t0+(t1-t0)*(i/(turns*8));
-    var p=curve.getPointAt(Math.min(.999,Math.max(.001,u)));
-    var tan=curve.getTangentAt(Math.min(.999,Math.max(.001,u)));
-    var up=new THREE.Vector3(0,1,0);
-    if(Math.abs(tan.dot(up))>.94)up.set(1,0,0);
-    var n1=new THREE.Vector3().crossVectors(tan,up).normalize();
-    var n2=new THREE.Vector3().crossVectors(tan,n1).normalize();
-    var a=i/8*Math.PI*2;
-    pts.push(new THREE.Vector3(
-      p.x+n1.x*Math.cos(a)*radius+n2.x*Math.sin(a)*radius,
-      p.y+n1.y*Math.cos(a)*radius+n2.y*Math.sin(a)*radius,
-      p.z+n1.z*Math.cos(a)*radius+n2.z*Math.sin(a)*radius));
-  }
-  var c=new THREE.CatmullRomCurve3(pts);
-  var mesh=new THREE.Mesh(new THREE.TubeGeometry(c,Math.min(600,pts.length),.014,6,false),m);
-  mesh.castShadow=true;g.add(mesh);
-  spirals.push(g);return g;
-}
-
-function buildCables(root){
-  var g=new THREE.Group();
-  var blue='#1B62C9',grey='#B9BDC2',lgrey='#D8DBDE',green='#25A83A',black='#14181D',white='#E6E8EA';
-
-  /* ── big blue service loop sweeping left, exactly like the photos ── */
-  var loop1=cable([[-3.57,.34,.60],[-3.96,.72,.92],[-4.28,1.34,.86],[-4.10,1.86,.56],
-                   [-3.52,1.92,.34],[-3.06,1.52,.42],[-3.20,.92,.66],[-3.66,.40,.80],
-                   [-4.02,-.20,.62],[-3.60,-.86,.38],[-2.60,-1.10,.30]],.048,blue);
-  g.add(loop1.mesh);
-  var loop2=cable([[-3.36,.34,.60],[-3.74,.80,1.00],[-4.06,1.42,.94],[-3.86,1.94,.62],
-                   [-3.28,2.00,.38],[-2.86,1.58,.46],[-3.02,.96,.72],[-3.48,.44,.86],
-                   [-3.84,-.16,.66],[-3.42,-.82,.42],[-2.42,-1.06,.32]],.048,blue);
-  g.add(loop2.mesh);
-  g.add(zipTie([-4.16,1.60,.72],[0,.4,1.2],1.15));
-  g.add(zipTie([-3.10,1.74,.40],[0,.2,1.4],1.0));
-  g.add(zipTie([-3.86,-.42,.60],[0,.3,.9],1.05));
-  g.add(spiralWrap(loop2.curve,.30,.52,.075));
-
-  /* ── switch ↔ router short patch leads with yellow markers ── */
-  var s1=cable([[-2.205,1.36,.60],[-2.44,1.56,.90],[-2.92,1.34,.96],[-3.38,.88,.80],[-3.57,.36,.60]],.040,blue);g.add(s1.mesh);
-  var s2=cable([[-2.205,1.11,.60],[-2.48,1.22,.94],[-3.04,1.04,.98],[-3.44,.68,.82],[-3.36,.34,.60]],.040,white,.5);g.add(s2.mesh);
-  g.add(zipTie([-2.72,1.46,.94],[0,.1,1.1],.85));
-
-  /* ── grey/white bundle looping down-left, spiral wrapped ── */
-  var gb=cable([[-2.30,.60,.52],[-2.62,.20,.86],[-2.94,-.34,.92],[-2.66,-.86,.66],
-                [-1.96,-1.10,.44],[-1.10,-1.16,.36],[-.30,-1.06,.34]],.052,lgrey,.55);
-  g.add(gb.mesh);
-  g.add(spiralWrap(gb.curve,.10,.46,.082));
-  g.add(zipTie([-2.86,-.52,.86],[0,.4,.7],1.0));
-  var gb2=cable([[-2.10,.44,.56],[-2.44,.02,.92],[-2.72,-.48,.96],[-2.42,-.96,.70],
-                 [-1.72,-1.18,.48],[-.86,-1.22,.38]],.030,white,.5);
-  g.add(gb2.mesh);
-
-  /* ── thick black mains pair crossing the front ── */
-  var k1=cable([[1.02,.06,.88],[1.16,-.34,1.10],[1.48,-.86,1.16],[1.24,-1.34,.90],
-                [.44,-1.46,.54],[-.62,-1.32,.42],[-1.60,-1.02,.52],[-2.30,-.42,.72],[-2.62,.36,.86]],.054,black,.5);
-  g.add(k1.mesh);
-  var k2=cable([[1.22,.06,.88],[1.40,-.28,1.14],[1.78,-.78,1.20],[1.58,-1.28,.94],
-                [.78,-1.48,.58],[-.28,-1.38,.46],[-1.28,-1.10,.56],[-2.02,-.52,.76],[-2.38,.24,.90]],.054,black,.5);
-  g.add(k2.mesh);
-  g.add(zipTie([1.36,-1.06,1.06],[.3,.2,.6],1.25));
-  g.add(zipTie([-.92,-1.36,.48],[0,.1,1.3],1.2));
-
-  /* ── control wiring from terminal rows ── */
-  for(var i=0;i<7;i++){
-    var sx=-.29+i*.10;
-    var c=cable([[sx,-.20,.26],[sx+.05,-.60,.44],[sx+.28,-1.00,.56],[sx+.88,-1.24,.46],[sx+1.72,-1.06,.30],[sx+2.34,-.60,.26]],.026,i%2?grey:lgrey,.6);
-    g.add(c.mesh);
-  }
-  for(var j=0;j<5;j++){
-    var ux=-.25+j*.13;
-    var u=cable([[ux,.78,.30],[ux-.04,1.16,.52],[ux+.20,1.44,.60],[ux+.70,1.30,.44],[ux+1.10,.96,.34]],.024,lgrey,.6);
-    g.add(u.mesh);
-  }
-  var upperBundle=cable([[-.25,.78,.30],[-.10,1.22,.56],[.30,1.50,.62],[.90,1.34,.46],[1.30,.98,.36]],.048,grey,.6);
-  g.add(upperBundle.mesh);
-  g.add(spiralWrap(upperBundle.curve,.18,.62,.078));
-
-  /* ── PSU / switch feeds ── */
-  var sw1=cable([[.78,1.47,.90],[.30,1.86,.96],[-.90,2.02,.80],[-1.90,1.96,.52],[-2.30,1.80,.16]],.028,grey,.6);g.add(sw1.mesh);
-  var sw2=cable([[.94,1.47,.90],[.46,1.94,.98],[-.70,2.12,.82],[-1.76,2.04,.54],[-2.22,1.80,.16]],.028,white,.55);g.add(sw2.mesh);
-  var g1=cable([[1.26,1.47,.90],[1.38,1.86,.94],[1.96,1.92,.72],[2.60,1.38,.46],[2.76,.98,.40]],.030,white,.55);g.add(g1.mesh);
-  g.add(zipTie([-.30,2.04,.86],[0,.1,1.4],.9));
-
-  /* ── green PE conductors ── */
-  var e1=cable([[1.84,.06,.52],[2.02,-.32,.72],[2.52,-.64,.60],[3.12,-.30,.42],[3.28,.22,.32]],.032,green,.5);g.add(e1.mesh);
-  var e2=cable([[2.58,.06,.52],[2.74,-.38,.76],[3.14,-.68,.58],[3.48,-.24,.40],[3.44,.24,.30]],.032,green,.5);g.add(e2.mesh);
-  var e3=cable([[3.28,.26,.32],[3.54,-.20,.44],[3.74,-.84,.34],[3.32,-1.20,.28]],.034,green,.5);g.add(e3.mesh);
-  var e4=cable([[-2.11,1.70,.24],[-2.30,1.30,.44],[-2.60,.60,.52],[-2.90,-.40,.44],[-2.60,-1.10,.32]],.030,green,.5);g.add(e4.mesh);
-  var peBundle=cable([[2.02,-.34,.72],[2.60,-.72,.62],[3.20,-.96,.44],[3.60,-1.24,.30]],.058,green,.5);
-  g.add(peBundle.mesh);
-  g.add(zipTie([2.86,-.84,.54],[0,.3,.8],1.1));
-
-  /* ── markers matching the photographs ── */
-  g.add(marker('ESM/MDM: 1',[-3.60,.62,.74],[0,0,.42]));
-  g.add(marker('X100:DISP/F16ESM.1',[-4.14,1.44,.86],[0,0,1.35]));
-  g.add(marker('EGDE/F16ESM.2',[-3.94,1.72,.72],[0,0,1.15]));
-  g.add(marker('F16ESM.3',[-2.98,1.42,.96],[0,0,.55]));
-  g.add(marker('XJ1/MDM:+',[-.05,1.34,.56],[0,0,1.25],'#F2F4F6','#1A1E23'));
-  g.add(marker('2:XJ1/DISP',[-.57,1.24,.52],[0,0,1.3],'#F2F4F6','#1A1E23'));
-  g.add(marker('+:BA1/XJ1:',[-.81,-1.20,.44],[0,0,1.35],'#F2F4F6','#1A1E23'));
-  g.add(marker('SA1/F72/1:1',[.51,-1.20,.48],[0,0,1.35],'#F2F4F6','#1A1E23'));
-  g.add(marker('BAT/F72/1:2',[1.21,-1.22,.44],[0,0,1.4],'#F2F4F6','#1A1E23'));
-  g.add(marker('L:SA1/BA1',[.10,2.04,.80],[0,0,1.4],'#F2F4F6','#1A1E23'));
-  g.add(marker('04-19',[3.10,-.76,.58],[0,0,1.2],'#2FA8A0','#08201F'));
-  g.add(marker('XJ1/1:2',[-2.72,-.62,.90],[0,0,.9],'#F2F4F6','#1A1E23'));
-
-  /* ── ferrules at every entry ── */
-  var fc=['#1B62C9','#B9BDC2','#25A83A','#E6E8EA'];
-  for(var f=0;f<10;f++){var fe=ferrule(.10,fc[f%4]);fe.position.set(-.29+f*.075,-.24,.30);fe.rotation.x=-1.35;g.add(fe)}
-  for(var f2=0;f2<5;f2++){var fe2=ferrule(.11,f2===4?'#25A83A':'#B9BDC2');fe2.position.set(.78+f2*.16,1.40,.86);fe2.rotation.x=1.35;g.add(fe2)}
-  for(var f3=0;f3<4;f3++){var fe3=ferrule(.09,f3===3?'#25A83A':'#B9BDC2');fe3.position.set(-2.33+f3*.075,1.72,.10);fe3.rotation.x=1.35;g.add(fe3)}
-  for(var f4=0;f4<6;f4++){var fe4=ferrule(.09,'#25A83A');fe4.position.set(2.97+f4*.10,.20,.30);fe4.rotation.x=-1.35;g.add(fe4)}
-
-  /* ── data pulses ── */
-  [s1,s2,loop1,gb,k1,sw1,e1,g1].forEach(function(c,i){
-    var m=new THREE.MeshBasicMaterial({color:srgb(i>5?'#3FBF6A':'#7FC4FF'),transparent:true,opacity:.95});
-    var s=new THREE.Mesh(geo('pulse',function(){return new THREE.SphereGeometry(.055,10,8)}),m);g.add(s);
-    var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:radial('rgba(150,205,255,.85)','rgba(150,205,255,0)'),transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));
-    glow.scale.set(.30,.30,1);s.add(glow);
-    pulses.push({mesh:s,curve:c.curve,t:Math.random(),spd:.14+Math.random()*.14,mat:m,glow:glow});
-  });
-  root.add(g);return g;
-}
 
 function buildEnv(){
   floorMat=new THREE.MeshStandardMaterial({color:srgb('#141C25'),roughness:.26,metalness:.62});
   var floor=new THREE.Mesh(new THREE.CircleGeometry(19,80),floorMat);
   floor.rotation.x=-Math.PI/2;floor.position.y=-1.66;floor.receiveShadow=true;scene.add(floor);
   glowMat=new THREE.MeshBasicMaterial({map:radial('rgba(232,114,44,.42)','rgba(232,114,44,0)'),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false});
-  var glow=new THREE.Mesh(new THREE.PlaneGeometry(13,7.6),glowMat);glow.rotation.x=-Math.PI/2;glow.position.set(0,-1.64,.4);scene.add(glow);
+  var glow=new THREE.Mesh(new THREE.PlaneGeometry(12.4,7.4),glowMat);glow.rotation.x=-Math.PI/2;glow.position.set(0,-1.64,.4);scene.add(glow);
   hemiL=new THREE.HemisphereLight(0x2A3B4C,0x0A0E13,.55);scene.add(hemiL);
   keyL=new THREE.DirectionalLight(0xFFE7CC,1.15);keyL.position.set(4.6,5.6,4.2);keyL.castShadow=true;
   keyL.shadow.mapSize.set(2048,2048);
-  keyL.shadow.camera.left=-6.4;keyL.shadow.camera.right=6.4;keyL.shadow.camera.top=5;keyL.shadow.camera.bottom=-3.8;
+  keyL.shadow.camera.left=-6;keyL.shadow.camera.right=6;keyL.shadow.camera.top=5;keyL.shadow.camera.bottom=-3.8;
   keyL.shadow.camera.near=.5;keyL.shadow.camera.far=28;keyL.shadow.bias=-.0005;keyL.shadow.normalBias=.02;
   scene.add(keyL);
   rimL=new THREE.DirectionalLight(0x4E9BE0,1.2);rimL.position.set(-5.4,3.2,-4.6);scene.add(rimL);
   fillL=new THREE.DirectionalLight(0x8FA6BC,.42);fillL.position.set(-1.5,1.2,6);scene.add(fillL);
-  accA=new THREE.PointLight(0xE8722C,1.5,8);accA.position.set(1.05,1.4,1.7);scene.add(accA);
-  accB=new THREE.PointLight(0x25A83A,.7,6);accB.position.set(3.2,.3,1.2);scene.add(accB);
-  var accC=new THREE.PointLight(0xF08A2C,.9,5);accC.position.set(-2.3,1.3,1.4);scene.add(accC);
+  accA=new THREE.PointLight(0xE8722C,1.5,8);accA.position.set(.95,1.4,1.7);scene.add(accA);
+  accB=new THREE.PointLight(0x25A83A,.7,6);accB.position.set(3.1,.3,1.2);scene.add(accB);
+  accC=new THREE.PointLight(0xF08A2C,.9,5);accC.position.set(-1.9,1.3,1.4);scene.add(accC);
   var rayTex=tex(64,256,function(x,w,h){var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,235,205,.9)');g.addColorStop(1,'rgba(255,235,205,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
-  [[-3.2,3.1,-1.2,.42,.22,1.5],[-.4,3.4,-1.5,-.30,-.18,1.2],[2.6,3.0,-1.0,.24,.30,1.0]].forEach(function(p){
+  [[-2.9,3.1,-1.2,.42,.22,1.5],[-.4,3.4,-1.5,-.30,-.18,1.2],[2.5,3.0,-1.0,.24,.30,1.0]].forEach(function(p){
     var m=new THREE.MeshBasicMaterial({map:rayTex,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
     var r=new THREE.Mesh(new THREE.PlaneGeometry(p[5],4.4),m);r.position.set(p[0],p[1],p[2]);r.rotation.set(0,p[4],p[3]);scene.add(r);rayMats.push(m);
   });
   var dn=300,dp=new Float32Array(dn*3);
-  for(var i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*15;dp[i*3+1]=-1.5+Math.random()*5.8;dp[i*3+2]=(Math.random()-.5)*8}
+  for(var i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*14;dp[i*3+1]=-1.5+Math.random()*5.8;dp[i*3+2]=(Math.random()-.5)*8}
   dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dp,3));
   dustMat=new THREE.PointsMaterial({map:radial('rgba(255,226,190,1)','rgba(255,226,190,0)'),color:srgb('#F0D6B4'),size:.055,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:false});
   dust=new THREE.Points(dustGeo,dustMat);scene.add(dust);
@@ -1490,17 +1245,17 @@ function renderPost(t){
 
 function setLoad(p,t){$('ldBar').style.width=p+'%';$('ldTxt').textContent=t}
 function build(){
-  setLoad(12,'etching device labels…');buildTextures();
-  setLoad(34,'mounting plate + TS35 rail…');
-  plateGroup=buildPlate();scene.add(plateGroup);scene.add(buildRail());
-  setLoad(56,'assembling 9 devices…');
+  setLoad(14,'etching device labels…');buildTextures();
+  setLoad(38,'mounting plate + TS35 rail…');
+  plateGroup=buildPlate();scene.add(plateGroup);
+  railGroup=buildRail();scene.add(railGroup);
+  setLoad(64,'assembling 8 devices…');
   DEV.forEach(function(d,i){
     var g=d.build(d);g.position.x=d.x;g.userData.cid=i;g.userData.baseX=d.x;
     g.traverse(function(o){if(o.isMesh){o.userData.cid=i;pickables.push(o)}});
     scene.add(g);groups.push(g);d.group=g;
   });
-  setLoad(76,'routing cables, ties + ferrules…');buildCables(scene);
-  setLoad(90,'lighting the booth…');buildEnv();initPost();
+  setLoad(88,'lighting the booth…');buildEnv();initPost();
   applyMood(S.mood);applyQuality(S.quality);
   setLoad(100,'ready');
 }
@@ -1520,43 +1275,34 @@ function applyMood(m){
 function applyQuality(q){
   S.quality=q;
   var pr=q==='high'?Math.min(window.devicePixelRatio||1,2):(q==='balanced'?Math.min(window.devicePixelRatio||1,1.5):1);
-  renderer.setPixelRatio(pr);renderer.shadowMap.enabled=q!=='fast';keyL.castShadow=q!=='fast';
+  renderer.setPixelRatio(pr);
+  renderer.shadowMap.enabled=q!=='fast'&&S.shadows;keyL.castShadow=q!=='fast'&&S.shadows;
   scene.traverse(function(o){if(o.isMesh&&o.material)o.material.needsUpdate=true});
   resize();
 }
 function applyPower(v){
   S.power=v;var b=$('btnPower');b.classList.toggle('live',v);b.classList.toggle('off',!v);
   b.setAttribute('aria-pressed',String(v));$('pwrTxt').textContent=v?'Power on':'Power off';
-  pulses.forEach(function(p){p.mesh.visible=v;p.glow.visible=v});
   accA.intensity=MOODS[S.mood].ai*(v?1:.25);Snd.power(v);
   if(v)Snd.thunk();else Snd.blip(120,.22,'sawtooth',.08);
 }
 function applyExplode(){
   groups.forEach(function(g,i){g.position.x=g.userData.baseX+(i-(groups.length-1)/2)*S.explode*.66});
-  var fade=Math.max(0,1-S.explode*1.5);
-  cableMats.forEach(function(m){m.opacity=S.cable*fade});
-  markers.forEach(function(m){m.visible=S.labels&&fade>.05});
-  ferrules.forEach(function(f){f.visible=S.ferr&&fade>.05});
-  ties.forEach(function(t){t.visible=S.tiesOn&&fade>.05});
-  spirals.forEach(function(s){s.visible=S.spiralOn&&fade>.05});
   if(selId>=0)selBox.setFromObject(groups[selId]);
 }
-function applyCable(){var f=Math.max(0,1-S.explode*1.5);cableMats.forEach(function(m){m.opacity=S.cable*f})}
-function applyLabels(){markers.forEach(function(m){m.visible=S.labels&&S.explode<.62})}
-function applyFerr(){ferrules.forEach(function(f){f.visible=S.ferr&&S.explode<.62})}
-function applyTies(){ties.forEach(function(t){t.visible=S.tiesOn&&S.explode<.62})}
-function applySpiral(){spirals.forEach(function(s){s.visible=S.spiralOn&&S.explode<.62})}
 function applyWire(){structMats.forEach(function(m){m.wireframe=S.wire})}
+function applyShadows(){
+  renderer.shadowMap.enabled=S.shadows&&S.quality!=='fast';
+  keyL.castShadow=S.shadows&&S.quality!=='fast';
+  scene.traverse(function(o){if(o.isMesh&&o.material)o.material.needsUpdate=true});
+}
 
-/* ── teardown animation ── */
 function easeOut(t){return 1-Math.pow(1-t,3)}
 function applyOpen(d){
   var v=easeOut(Math.max(0,Math.min(1,d.open)));
   d.parts.forEach(function(p){
     p.node.position.set(p.node.userData.home.x+p.off.x*v,p.node.userData.home.y+p.off.y*v,p.node.userData.home.z+p.off.z*v);
-    if(p.rot){
-      p.node.rotation.set(p.node.userData.homeRot.x+p.rot.x*v,p.node.userData.homeRot.y+p.rot.y*v,p.node.userData.homeRot.z+p.rot.z*v);
-    }
+    if(p.rot)p.node.rotation.set(p.node.userData.homeRot.x+p.rot.x*v,p.node.userData.homeRot.y+p.rot.y*v,p.node.userData.homeRot.z+p.rot.z*v);
   });
   if(d.inner)d.inner.visible=d.open>.12;
 }
@@ -1571,8 +1317,7 @@ function syncOpenUI(){
   var d=DEV[selId];
   $('cOpen').value=Math.round(d.openT*100);
   $('openPct').textContent=Math.round(d.openT*100)+'%';
-  var list=$('partList');
-  list.innerHTML=d.parts.map(function(p,k){
+  $('partList').innerHTML=d.parts.map(function(p,k){
     return '<li data-p="'+k+'" class="'+(d.openT>.5?'out':'')+'"><i></i>'+p.name+'<b>'+(d.openT>.5?'out':'in')+'</b></li>';
   }).join('');
 }
@@ -1587,9 +1332,9 @@ $('partList').addEventListener('click',function(e){
 function showOverview(){
   selId=-1;selBox.visible=false;
   $('ispSw').style.background='linear-gradient(140deg,#E8722C,#B04E18)';
-  $('ispName').textContent='Assembly overview';$('ispTag').textContent='TS35 · 9 devices';
-  $('ispDesc').textContent='Click any device to fly in close. Use Open / Explode below to lift its cover and reveal the internals.';
-  $('ispSpecs').innerHTML=[['Rail','TS35 · 7.5 units'],['Devices','9 mounted'],['DC bus','24 V · 10 A'],['Network','5-port FE + LTE'],['Branch','110 V DC protected'],['Terminals','13 × 3 rows']]
+  $('ispName').textContent='Assembly overview';$('ispTag').textContent='TS35 · 8 devices';
+  $('ispDesc').textContent='Cabling and modem removed. Click any device to fly in close, then Open / Close to lift its cover and reveal the internals.';
+  $('ispSpecs').innerHTML=[['Rail','TS35 · 6.9 units'],['Devices','8 mounted'],['DC bus','24 V · 10 A'],['Network','5-port FE + LTE'],['Branch','110 V DC protected'],['Removed','Cabling · modem']]
     .map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('');
   $('hudSel').textContent='No device selected';
   $('openBox').classList.remove('on');
@@ -1690,8 +1435,7 @@ bindRange('cSpin','vSpin',function(v){S.spin=v/100},function(v){return (v/100).t
 bindRange('cPitch','vPitch',function(v){S.pitchT=v*Math.PI/180},function(v){return Math.round(v)+'°'});
 bindRange('cDist','vDist',function(v){S.distT=v/10},function(v){return (v/10).toFixed(1)});
 bindRange('cExp','vExp',function(v){S.explodeT=v/100},function(v){return Math.round(v)+'%'});
-bindRange('cOpenAll','vOpenAll',function(v){S.openAllT=v/100;DEV.forEach(function(d,i){d.openT=S.openAllT});if(selId>=0)syncOpenUI();syncOpenAllBtn()},function(v){return Math.round(v)+'%'});
-bindRange('cCab','vCab',function(v){S.cable=v/100;applyCable()},function(v){return Math.round(v)+'%'});
+bindRange('cOpenAll','vOpenAll',function(v){S.openAllT=v/100;DEV.forEach(function(d){d.openT=S.openAllT});if(selId>=0)syncOpenUI();syncOpenAllBtn()},function(v){return Math.round(v)+'%'});
 bindRange('cKey','vKey',function(v){S.key=v/100;keyL.intensity=MOODS[S.mood].ki*S.key},function(v){return (v/100).toFixed(2)});
 bindRange('cRim','vRim',function(v){S.rim=v/100;rimL.intensity=MOODS[S.mood].ri*S.rim},function(v){return (v/100).toFixed(2)});
 bindRange('cRay','vRay',function(v){S.rays=v/100;rayMats.forEach(function(m){m.opacity=S.rays*.34})},function(v){return Math.round(v)+'%'});
@@ -1699,13 +1443,11 @@ bindRange('cBloom','vBloom',function(v){S.bloom=v/100},function(v){return Math.r
 bindRange('cDust','vDust',function(v){S.dust=v/100;dustMat.opacity=S.dust*.9;dust.visible=S.dust>.01},function(v){return Math.round(v)+'%'});
 bindRange('cGrain','vGrain',function(v){S.grain=v/100},function(v){return Math.round(v)+'%'});
 bindToggle('cAuto','wAuto',function(v){S.auto=v});
-bindToggle('cLab','wLab',function(v){S.labels=v;applyLabels()});
-bindToggle('cTie','wTie',function(v){S.tiesOn=v;applyTies()},'blue');
-bindToggle('cFerr','wFerr',function(v){S.ferr=v;applyFerr()},'green');
-bindToggle('cSpiral','wSpiral',function(v){S.spiralOn=v;applySpiral()});
+bindToggle('cPlate','wPlate',function(v){S.plate=v;plateGroup.visible=v},'blue');
+bindToggle('cRail','wRail',function(v){S.railOn=v;railGroup.visible=v},'blue');
 bindToggle('cWire','wWire',function(v){S.wire=v;applyWire()});
 bindToggle('cGrid','wGrid',function(v){S.grid=v;gridHelper.visible=v});
-bindToggle('cPlate','wPlate',function(v){S.plate=v;plateGroup.visible=v},'blue');
+bindToggle('cShadow','wShadow',function(v){S.shadows=v;applyShadows()});
 $('cMood').addEventListener('change',function(){applyMood(this.value);Snd.click();toast('Lighting: '+this.options[this.selectedIndex].text)});
 $('cQual').addEventListener('change',function(){applyQuality(this.value);Snd.click();toast('Quality: '+this.options[this.selectedIndex].text)});
 $('cOpen').addEventListener('input',function(){if(selId>=0){DEV[selId].openT=this.value/100;syncOpenUI();S.openAllT=0;$('cOpenAll').value=0;$('vOpenAll').textContent='0%';syncOpenAllBtn()}});
@@ -1724,14 +1466,14 @@ $('btnOpenAll').onclick=function(){
   toast(S.openAllT?'Every device opened':'Everything closed up');
 };
 function resetView(){
-  S.yawT=.58;S.pitchT=20*Math.PI/180;S.distT=8.2;S.targetT.set(0,.34,0);
-  $('cPitch').value=20;$('vPitch').textContent='20°';$('cDist').value=82;$('vDist').textContent='8.2';
+  S.yawT=.58;S.pitchT=20*Math.PI/180;S.distT=7.6;S.targetT.set(0,.34,0);
+  $('cPitch').value=20;$('vPitch').textContent='20°';$('cDist').value=76;$('vDist').textContent='7.6';
   showOverview();act();Snd.click();toast('View reset');
 }
 $('bReset').onclick=resetView;
 $('bRand').onclick=function(){
   S.yawT=Math.random()*Math.PI*2;S.pitchT=.05+Math.random()*.85;S.distT=2.6+Math.random()*7;
-  S.targetT.set((Math.random()-.5)*4.2,.1+Math.random()*1.1,(Math.random()-.5)*.6);
+  S.targetT.set((Math.random()-.5)*4,.1+Math.random()*1.1,(Math.random()-.5)*.6);
   $('cPitch').value=Math.round(S.pitchT*180/Math.PI);$('vPitch').textContent=Math.round(S.pitchT*180/Math.PI)+'°';
   $('cDist').value=Math.round(S.distT*10);$('vDist').textContent=S.distT.toFixed(1);
   act();Snd.click();toast('Random viewpoint');
@@ -1761,15 +1503,15 @@ function shot(){
   x.font='600 '+Math.round(src.width*.030)+'px Arial, Helvetica, sans-serif';
   x.fillText(selId>=0?DEV[selId].name:'DIN Rail Field Cabinet',Math.round(cv.width*.035),src.height+(cv.height-src.height)*.40);
   x.fillStyle='#6F8090';x.font='400 '+Math.round(src.width*.017)+'px Arial, Helvetica, sans-serif';
-  x.fillText('RUTX11 · Weidmüller 2682130000 5-port FE · SAE FW-5-GATE-3 · PRO ECO 240W · MicroMate SP110-20KA/2 · CHINT NB1-63DC',Math.round(cv.width*.035),src.height+(cv.height-src.height)*.74);
-  var a=document.createElement('a');a.download='din-rail-teardown.png';a.href=cv.toDataURL('image/png');a.click();
+  x.fillText('Components only · RUTX11 · Weidmüller 2682130000 · SAE FW-5-GATE-3 · PRO ECO 240W · MicroMate SP110-20KA/2 · CHINT NB1-63DC',Math.round(cv.width*.035),src.height+(cv.height-src.height)*.74);
+  var a=document.createElement('a');a.download='din-rail-components.png';a.href=cv.toDataURL('image/png');a.click();
   Snd.select();toast('PNG exported');
 }
 $('btnShot').onclick=shot;$('bShot2').onclick=shot;
 $('bCopy').onclick=function(){
   var d=selId>=0?DEV[selId]:null;
   var txt=d?(d.name+'  ['+d.tag+']\n'+d.desc+'\n'+d.specs.map(function(r){return '  '+r[0]+': '+r[1]}).join('\n')+'\n  Removable parts: '+d.parts.map(function(p){return p.name}).join(', '))
-    :('DIN Rail Field Cabinet — TS35\n'+DEV.map(function(v){return '• '+v.name+' ['+v.tag+']\n'+v.specs.map(function(r){return '    '+r[0]+': '+r[1]}).join('\n')+'\n    Parts: '+v.parts.map(function(p){return p.name}).join(', ')}).join('\n'));
+    :('DIN Rail Field Cabinet — TS35 (components only)\n'+DEV.map(function(v){return '• '+v.name+' ['+v.tag+']\n'+v.specs.map(function(r){return '    '+r[0]+': '+r[1]}).join('\n')+'\n    Parts: '+v.parts.map(function(p){return p.name}).join(', ')}).join('\n'));
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast('Specification copied')},function(){fbCopy(txt)});
   else fbCopy(txt);Snd.click();
 };
@@ -1805,7 +1547,6 @@ function loop(t){
   S.target.lerp(S.targetT,Math.min(1,dt*5));
   var pe=S.explode;S.explode+=(S.explodeT-S.explode)*Math.min(1,dt*5);
   if(Math.abs(S.explode-pe)>1e-4)applyExplode();
-  /* animate every teardown */
   for(var di=0;di<DEV.length;di++){
     var d=DEV[di],prev=d.open;
     d.open+=(d.openT-d.open)*Math.min(1,dt*5.5);
@@ -1823,18 +1564,10 @@ function loop(t){
     else if(l.mode==='idle')l.m.emissiveIntensity=.10;
     else l.m.emissiveIntensity=(Math.random()>.52)?l.base:.10;
   }
-  var fade=Math.max(0,1-S.explode*1.5);
-  for(var p=0;p<pulses.length;p++){
-    var q=pulses[p];if(!S.power)continue;
-    q.t+=dt*q.spd;if(q.t>1)q.t-=1;
-    q.mesh.position.copy(q.curve.getPointAt(q.t));
-    q.mat.opacity=.95*fade*S.cable;q.glow.material.opacity=.6*fade*S.cable;
-    q.mesh.visible=fade>.02&&S.cable>.02;
-  }
   if(dust.visible){
     var arr=dustGeo.attributes.position.array;
     for(var dd=0;dd<arr.length;dd+=3){arr[dd+1]+=dt*.10;arr[dd]+=Math.sin(t*.0004+dd)*dt*.03;
-      if(arr[dd+1]>4.4){arr[dd+1]=-1.5;arr[dd]=(Math.random()-.5)*15;arr[dd+2]=(Math.random()-.5)*8}}
+      if(arr[dd+1]>4.4){arr[dd+1]=-1.5;arr[dd]=(Math.random()-.5)*14;arr[dd+2]=(Math.random()-.5)*8}}
     dustGeo.attributes.position.needsUpdate=true;dust.rotation.y=Math.sin(t*.00006)*.06;
   }
   for(var r=0;r<rayMats.length;r++)rayMats[r].opacity=S.rays*(.26+.09*Math.sin(t*.0007+r*1.7));
@@ -1845,11 +1578,11 @@ function loop(t){
 
 function boot(){
   if(!window.THREE||!initGL()){$('loader').classList.add('hide');$('fallback').classList.add('on');$('hudFps').textContent='static mode';showOverview();return}
-  ok=true;resize();build();applyExplode();applyLabels();applyFerr();applyTies();applySpiral();applyPower(true);
+  ok=true;resize();build();applyExplode();applyPower(true);
   DEV.forEach(applyOpen);showOverview();syncOpenAllBtn();resize();
   requestAnimationFrame(loop);
   setTimeout(function(){$('loader').classList.add('hide')},260);
-  setTimeout(function(){toast('Click a device, then press O to open it')},900);
+  setTimeout(function(){toast('Modem removed · 8 devices left · press O to open')},900);
 }
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 setTimeout(function(){if(!ok&&!$('fallback').classList.contains('on')&&window.THREE)boot()},1400);
